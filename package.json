@@ -1,0 +1,14 @@
+{
+  "name": "3d-chess-royal-fx",
+  "version": "1.3.0",
+  "description": "3D Chess Online Mobile with Animations, RGB Neon Frame & Sound FX",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "chess.js": "^1.0.0-beta.8",
+    "express": "^4.18.2",
+    "socket.io": "^4.7.2"
+  }
+}

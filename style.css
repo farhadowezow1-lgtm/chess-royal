@@ -1,0 +1,211 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    touch-action: none;
+    background: #0b0d12;
+    color: #fff;
+}
+
+#canvas-container {
+    width: 100vw;
+    height: 100vh;
+    display: block;
+    touch-action: none;
+}
+
+#ui-layer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    gap: 8px;
+    pointer-events: auto;
+}
+
+.status-card, .controls-card {
+    background: rgba(18, 22, 30, 0.85);
+    backdrop-filter: blur(12px);
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.5);
+}
+
+.divider {
+    color: rgba(255, 255, 255, 0.25);
+}
+
+.btn {
+    background: linear-gradient(135deg, #2e7d32, #1b5e20);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 10px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+    transition: transform 0.1s, box-shadow 0.2s;
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #37474f, #263238);
+}
+
+.btn-music {
+    background: linear-gradient(135deg, #512da8, #311b92);
+}
+
+.btn-music.active {
+    background: linear-gradient(135deg, #7c4dff, #512da8);
+    box-shadow: 0 0 15px rgba(124, 77, 255, 0.7);
+}
+
+.secret-panel {
+    margin: 0 16px 20px 16px;
+    background: rgba(15, 19, 26, 0.92);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(0, 230, 118, 0.55);
+    padding: 14px;
+    border-radius: 16px;
+    max-width: 420px;
+    pointer-events: auto;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.65);
+}
+
+.secret-top {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 10px;
+}
+
+.secret-header {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #00e676;
+    font-weight: 700;
+}
+
+.hint-text {
+    font-size: 15px;
+    color: #ffffff;
+    line-height: 1.35;
+}
+
+.btn-hint {
+    width: 100%;
+    background: linear-gradient(135deg, #00c853, #1b5e20);
+    border: 1px solid #69f0ae;
+    padding: 14px;
+    font-size: 16px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 200, 83, 0.35);
+}
+
+.hidden {
+    display: none !important;
+}
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.78);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    pointer-events: auto;
+    z-index: 20;
+}
+
+.modal-content {
+    background: #181c24;
+    padding: 28px;
+    border-radius: 18px;
+    text-align: center;
+    border: 1px solid rgba(255, 215, 0, 0.35);
+    width: 100%;
+    max-width: 360px;
+    box-shadow: 0 0 40px rgba(255, 193, 7, 0.25);
+}
+
+.modal-content h2 {
+    margin-bottom: 10px;
+    font-size: 24px;
+    color: #ffd54f;
+}
+
+.modal-content p {
+    color: #cfd8dc;
+    margin-bottom: 22px;
+    font-size: 15px;
+}
+
+.btn-large {
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+}
+
+@media (max-width: 600px) {
+    .top-bar {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 10px 12px;
+    }
+    .status-card {
+        justify-content: space-between;
+        font-size: 13px;
+        padding: 8px 12px;
+    }
+    .controls-card {
+        justify-content: space-between;
+        padding: 8px 10px;
+    }
+    .controls-card .btn {
+        flex: 1;
+        text-align: center;
+        padding: 10px 6px;
+        font-size: 12px;
+    }
+    .secret-panel {
+        margin: 0 12px 16px 12px;
+        max-width: none;
+    }
+}
