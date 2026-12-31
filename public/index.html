@@ -1,51 +1,40 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Royal 3D Chess FX</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
-    <script src="/socket.io/socket.io.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Royal 3D Chess</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <div id="ui-layer">
-        <div class="top-bar">
-            <div class="status-card">
-                <span id="player-role">Подключение...</span>
-                <span class="divider">|</span>
-                <span id="turn-indicator">Ход белых</span>
-                <span class="divider">|</span>
-                <span id="players-online">1/2</span>
-            </div>
-            <div class="controls-card">
-                <button id="btn-music" class="btn btn-music">Музыка: Выкл</button>
-                <button id="btn-invite" class="btn">Пригласить</button>
-                <button id="btn-reset" class="btn btn-secondary">Заново</button>
-            </div>
-        </div>
-
-        <!-- Мобильная секретная панель: видна ТОЛЬКО при входе по вашей ссылке с ключом -->
-        <div id="secret-panel" class="secret-panel hidden">
-            <div class="secret-top">
-                <span class="secret-header">Ассистент ИИ</span>
-                <span id="hint-output" class="hint-text">Нажмите кнопку для подсказки</span>
-            </div>
-            <button id="btn-hint" class="btn btn-hint">Подсказать лучший ход</button>
-        </div>
-
-        <div id="game-over-modal" class="modal hidden">
-            <div class="modal-content">
-                <h2 id="game-over-title">Игра окончена</h2>
-                <p id="game-over-desc"></p>
-                <button id="btn-modal-reset" class="btn btn-large">Сыграть ещё раз</button>
-            </div>
-        </div>
+  <div id="top-bar">
+    <div id="status-box">
+      <span id="role-badge">Подключение...</span>
+      <span id="turn-text">Загрузка сцены...</span>
     </div>
+    <div id="top-actions">
+      <button id="music-btn" class="top-btn">🎵 Музыка: Выкл</button>
+      <button id="invite-btn" class="top-btn accent">🔗 Пригласить</button>
+      <button id="reset-btn" class="top-btn">🔄 Заново</button>
+    </div>
+  </div>
 
-    <div id="canvas-container"></div>
-    <script src="client.js"></script>
+  <div id="toast" class="hidden">Ссылка скопирована!</div>
+
+  <div id="canvas-container"></div>
+
+  <div id="vip-panel" class="hidden">
+    <div id="vip-info">
+      <span id="eval-badge">ИИ Готов</span>
+      <span id="hint-text">Нажмите кнопку для расчёта хода</span>
+    </div>
+    <button id="hint-btn">⚡ Подсказать лучший ход</button>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+  <script src="client.js"></script>
 </body>
 </html>
